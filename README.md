@@ -53,6 +53,22 @@ Download the build for your OS from [Releases](https://github.com/Reina-Agent/Re
 
 Install or unzip and run. First time: pick a workspace → enter your model and API key in settings → type a goal or task.
 
+### Command line
+
+The `reina` command (a terminal UI, `reina -p` for scripts, `reina acp` for editors) comes with the desktop app: turn it on in Settings → General → Command line. Or install it on its own, one file with nothing else to install, for macOS, Linux and Windows:
+
+```bash
+# macOS / Linux
+curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://github.com/Reina-Agent/Reina/releases/latest/download/install.ps1 | iex
+```
+
+Update it with `reina update`. It reads the same `~/.reina` settings and models as the desktop app.
+
 ## 🛠️ Build from source
 
 ```bash
@@ -81,7 +97,7 @@ renderer (React + Tailwind v4: chat / workspace / settings windows)
   → model providers and local tools
 ```
 
-Runs entirely as a local desktop app: no product HTTP server, no CLI product entry point.
+Runs entirely on your machine, as the desktop app or the `reina` command: no product HTTP server.
 
 </details>
 

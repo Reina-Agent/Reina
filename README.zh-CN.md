@@ -53,6 +53,22 @@
 
 下载后按系统提示安装或解压运行。首次使用：选择一个工作区 → 在设置里填入你的模型与 API Key → 直接输入目标或任务说明。
 
+### 命令行
+
+`reina` 命令（终端界面、给脚本用的 `reina -p`、给编辑器用的 `reina acp`）随桌面版自带，在 设置 → 通用 → 命令行 里打开即可。也可以单独安装：一个文件，不用装别的，支持 macOS、Linux 和 Windows：
+
+```bash
+# macOS / Linux
+curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
+```
+
+```powershell
+# Windows（PowerShell）
+irm https://github.com/Reina-Agent/Reina/releases/latest/download/install.ps1 | iex
+```
+
+用 `reina update` 更新。它和桌面版共用 `~/.reina` 里的设置和模型。
+
 ## 🛠️ 从源码构建
 
 ```bash
@@ -81,7 +97,7 @@ npm run desktop         # 启动桌面应用
   → 各模型 Provider 与本地工具
 ```
 
-完整跑在本地桌面应用里：无产品级 HTTP 服务、无 CLI 产品入口。
+完整跑在本机，桌面应用或 `reina` 命令：无产品级 HTTP 服务。
 
 </details>
 
