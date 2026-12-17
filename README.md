@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.png" alt="Reina" width="180" />
+<img src="img/logo.gif" alt="Reina" width="180" />
 
 # Reina
 
@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/Reina-Agent/Reina?color=blue)](https://github.com/Reina-Agent/Reina/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Reina-Agent/Reina/total?color=brightgreen)](https://github.com/Reina-Agent/Reina/releases)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](#-download--run)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#-download--run)
 ![GitHub stars](https://img.shields.io/github/stars/Reina-Agent/Reina?style=social)
 
 [Download](#-download--run) · [Features](#-features) · [Learn the internals](#-learn-the-internals) · [Build from source](#-build-from-source)
@@ -46,28 +46,23 @@ Curious how a coding agent like this actually works under the hood? Reina's core
 
 ## 📦 Download & run
 
-Download the build for your OS from [Releases](https://github.com/Reina-Agent/Reina/releases):
+Download the macOS build from [Releases](https://github.com/Reina-Agent/Reina/releases):
 
-- **Windows** — installer (NSIS) and portable build.
-- **macOS** — DMG or ZIP.
+- **macOS** (Apple silicon) — DMG or ZIP.
+
+Windows builds are no longer published; 0.0.35 was the last one.
 
 Install or unzip and run. First time: pick a workspace → enter your model and API key in settings → type a goal or task.
 
 ### Command line
 
-The `reina` command (a terminal UI, `reina -p` for scripts, `reina acp` for editors) comes with the desktop app: turn it on in Settings → General → Command line. Or install it on its own, one file with nothing else to install, for macOS, Linux and Windows:
+The `reina` command (a terminal UI, `reina -p` for scripts, `reina acp` for editors) installs and updates apart from the desktop app: one file with nothing else to install, for macOS and Linux.
 
 ```bash
-# macOS / Linux
 curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
 ```
 
-```powershell
-# Windows (PowerShell)
-irm https://github.com/Reina-Agent/Reina/releases/latest/download/install.ps1 | iex
-```
-
-Update it with `reina update`. It reads the same `~/.reina` settings and models as the desktop app.
+The desktop app's Settings → General → Command line runs the same installer. Update it with `reina update`. It reads the same `~/.reina` settings and models as the desktop app.
 
 ## 🛠️ Build from source
 
@@ -80,7 +75,7 @@ npm run desktop         # launches the desktop app
 ```
 
 > [!TIP]
-> Requires Node.js >= 22. Architecture at a glance below.
+> Requires Node.js >= 24. Architecture at a glance below.
 
 > [!NOTE]
 > The chat UI honors your OS **reduce-motion** setting. Transitions like the expandable tool-call cards are intentionally disabled when "reduce motion" is on — turn it off in your system settings (Windows: Settings → Accessibility → Visual effects → Animation effects) to see them.

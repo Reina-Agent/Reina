@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.png" alt="Reina" width="180" />
+<img src="img/logo.gif" alt="Reina" width="180" />
 
 # Reina
 
@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/Reina-Agent/Reina?color=blue)](https://github.com/Reina-Agent/Reina/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Reina-Agent/Reina/total?color=brightgreen)](https://github.com/Reina-Agent/Reina/releases)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](#-下载与运行)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#-下载与运行)
 ![GitHub stars](https://img.shields.io/github/stars/Reina-Agent/Reina?style=social)
 
 [下载](#-下载与运行) · [核心能力](#-核心能力) · [看懂它怎么写的](#-看懂它怎么写的) · [从源码构建](#-从源码构建)
@@ -46,28 +46,23 @@
 
 ## 📦 下载与运行
 
-在 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载与你系统匹配的版本：
+在 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载 macOS 版：
 
-- **Windows** —— 安装包（NSIS）与便携版。
-- **macOS** —— DMG 或 ZIP。
+- **macOS**（Apple 芯片）—— DMG 或 ZIP。
+
+Windows 版已停止发布，最后一版是 0.0.35。
 
 下载后按系统提示安装或解压运行。首次使用：选择一个工作区 → 在设置里填入你的模型与 API Key → 直接输入目标或任务说明。
 
 ### 命令行
 
-`reina` 命令（终端界面、给脚本用的 `reina -p`、给编辑器用的 `reina acp`）随桌面版自带，在 设置 → 通用 → 命令行 里打开即可。也可以单独安装：一个文件，不用装别的，支持 macOS、Linux 和 Windows：
+`reina` 命令（终端界面、给脚本用的 `reina -p`、给编辑器用的 `reina acp`）和桌面版分开安装、分开更新：一个文件，不用装别的，支持 macOS 和 Linux：
 
 ```bash
-# macOS / Linux
 curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
 ```
 
-```powershell
-# Windows（PowerShell）
-irm https://github.com/Reina-Agent/Reina/releases/latest/download/install.ps1 | iex
-```
-
-用 `reina update` 更新。它和桌面版共用 `~/.reina` 里的设置和模型。
+桌面版的 设置 → 通用 → 命令行 运行的也是这个安装脚本。用 `reina update` 更新。它和桌面版共用 `~/.reina` 里的设置和模型。
 
 ## 🛠️ 从源码构建
 
@@ -80,7 +75,7 @@ npm run desktop         # 启动桌面应用
 ```
 
 > [!TIP]
-> 要求 Node.js >= 22。架构速览见下方折叠块。
+> 要求 Node.js >= 24。架构速览见下方折叠块。
 
 > [!NOTE]
 > 聊天界面会尊重系统的**"减少动态效果"**设置。当系统开启"减少动态"时，工具调用卡片展开等过渡动画会被有意关闭——想看到动画请在系统设置里关掉该选项（Windows：设置 → 辅助功能 → 视觉效果 → 动画效果）。
