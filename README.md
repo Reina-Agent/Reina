@@ -4,107 +4,98 @@
 
 # Reina
 
-### A desktop AI agent — multi-agent teams, MCP & Skills, bring your own models
+### Local desktop & CLI AI agent — parallel multi-agent teams, plugins, MCP & Skills, bring your own models
 
 **English** · [中文](./README.zh-CN.md)
 
 [![Release](https://img.shields.io/github/v/release/Reina-Agent/Reina?color=blue)](https://github.com/Reina-Agent/Reina/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Reina-Agent/Reina/total?color=brightgreen)](https://github.com/Reina-Agent/Reina/releases)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#-download--run)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#download--install)
 ![GitHub stars](https://img.shields.io/github/stars/Reina-Agent/Reina?style=social)
 
-[Download](#-download--run) · [Features](#-features) · [Learn the internals](#-learn-the-internals) · [Build from source](#-build-from-source)
+[Website](https://reina-agent.github.io/) · [Features](#features) · [Download](#download--install) · [CLI](#command-line) · [Internals](#learn-the-internals) · [Feedback](#feedback--issues)
 
 </div>
 
 ---
 
-<div align="center">
-  <img src="img/demo.gif" alt="Reina reading through a local project and answering" width="90%" />
-</div>
+**Reina** is a local-first AI agent for your desktop and terminal. It holds persistent, workspace-aware conversations around your local projects, scales out to parallel worker sub-agents when tasks split across modules, and runs autonomous budgeted goals — all directly on your machine. Bring your own models and API keys (stored locally in `~/.reina/`); there is no vendor cloud backend and no product HTTP server.
 
----
+## Features
 
-**Reina is an open-source desktop AI agent.** It holds a continuous conversation around your local workspace — understanding your projects, organizing information, and driving multi-step tasks forward — and when one pair of hands isn't enough, it fans the work out to a coordinated team of sub-agents. Everything runs as a plain desktop app: you bring your own models and API keys, and nothing has to pass through a vendor backend.
+- **Workspace-aware sessions & Side Chat (`/btw`)** — Persistent per-workspace conversations backed by local SQLite indexing and cross-session search, with context compaction that preserves your original goal. Open **Side Chat** anytime as a read-only companion fork with live awareness of the main run — ask side questions, inspect files, or relay mid-turn instructions without interrupting active work.
+- **Parallel multi-agent teams & Genius mode** — Toggle **Team mode** (`/team`) to dispatch parallel worker sub-agents with optional git worktree isolation, shared project notes, machine-verifiable `doneWhen` checks, and live steering or model hot-switching, all visible in the Agent Team board and topbar squad view. Switch on **Genius mode** (`/genius`) for deep research, multi-hypothesis debugging, and architectural tradeoffs.
+- **Autonomous Goals, Automations & Daemon** — Run `/goal` with token, turn, and wall-clock budgets for host-managed multi-turn continuation and completion verification. Schedule recurring **Automations** in the desktop app, or run `reina daemon` over a private local Unix socket for 24×7 headless workflows.
+- **Plugins, MCP, Skills & Hooks** — Unified plugin system supporting native `.reina-plugin/` packages as well as Claude Code and Codex formats, with the built-in [`Reina-Agent/plugins`](https://github.com/Reina-Agent/plugins) catalog, Claude Marketplace, and custom GitHub/local sources. Connect stdio or remote MCP servers, Skills, and cross-platform lifecycle Hooks — every executable command is previewed and approval-gated before running.
+- **Bring your own models** — Works with OpenAI (`openai-responses` / `openai-chat`), Anthropic (`anthropic-messages`), and any OpenAI-compatible endpoint (DeepSeek, Kimi, local vLLM, etc.). Switch models and reasoning effort per session or per worker; API keys stay in `~/.reina/` and never reach the UI layer.
+- **Permissioned & inspectable workspace** — Fine-grained permission modes (`plan`, `default`, `accept-edits`, `bypass`), interactive approval prompts, project-trust gates, and explicit pause/continue controls. Multi-window desktop surfaces separate chat, settings, and workspace tools — Git diff, file tree, built-in terminal (with Kitty / iTerm2 / Sixel inline images), notes, and context inspector.
+- **One engine across Desktop, CLI & Editors** — The desktop app and standalone `reina` CLI share the exact same `~/.reina/` settings, models, sessions, and plugins — from interactive TUI and scriptable `-p` / JSON / RPC modes to `reina acp` for ACP-compatible editors (such as Zed) and `--stateless` / `--trace-llm` harness support for benchmarks and RL rollouts.
 
-> [!NOTE]
-> Reina brings its own model layer: you configure your own models and API keys in settings (stored locally in `~/.reina/`) and decide which provider to use. No product HTTP server, no cloud backend.
+## Download & Install
 
-## ✨ Features
-
-- 🧠 **Workspace-aware sessions** — a continuous conversation organized around your local projects, files, and tasks. Long sessions survive context compaction without forgetting the original goal, and every session persists so you can pause and pick up seamlessly.
-- 🤝 **Multi-agent team mode** — a coordinator agent decomposes a goal into a DAG of subtasks and drives worker agents through phase gates until every branch lands — no coordinator stalls, no premature "done".
-- 🧩 **MCP & Skills, with a marketplace** — connect MCP servers and install skills from built-in marketplaces; the agent can even search for and install new skills for itself mid-task.
-- 🔑 **Bring your own models** — configure any provider you like and switch per session. API keys live in `~/.reina/`, never reach the UI layer, and stay fully under your control.
-- 🛡️ **Permissioned & transparent** — side-effecting actions go through approval prompts; every step is visible, pausable, and resumable.
-- 🖥️ **Multi-window desktop UX** — chat / workspace / settings in cleanly separated surfaces, hugging your local workflow instead of living in a browser tab. Auto-updates keep you on the latest build.
-
-## 📚 Learn the internals
-
-Curious how a coding agent like this actually works under the hood? Reina's core mechanisms — the agent loop, context compaction, prompt-cache engineering, subagent watchdogs, permission gates, the provider compatibility layer — are taught in **[learn-agent](https://github.com/7-e1even/learn-agent)**: 15 runnable, zero-dependency lessons, each ported and simplified from this codebase. Read the lesson, then come back and find the real implementation here.
-
-## 📦 Download & run
+### Desktop app
 
 Download the macOS build from [Releases](https://github.com/Reina-Agent/Reina/releases):
 
-- **macOS** (Apple silicon) — DMG or ZIP.
+- **macOS (Apple Silicon)** — DMG or ZIP, with incremental in-app auto-updates.
 
-Windows builds are no longer published; 0.0.35 was the last one.
+Install or unzip and launch. First time: pick a local workspace → add your model and API key in **Settings** → start a task.
 
-Install or unzip and run. First time: pick a workspace → enter your model and API key in settings → type a goal or task.
+> [!NOTE]
+> Windows desktop and CLI releases were discontinued after `v0.0.35`.
 
 ### Command line
 
-The `reina` command (a terminal UI, `reina -p` for scripts, `reina acp` for editors) installs and updates apart from the desktop app: one file with nothing else to install, for macOS and Linux.
+The standalone `reina` binary installs and updates independently of the desktop app — a single self-contained executable for **macOS** and **Linux**, with no Node.js or desktop app required:
 
 ```bash
 curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
 ```
 
-The desktop app's Settings → General → Command line runs the same installer. Update it with `reina update`. It reads the same `~/.reina` settings and models as the desktop app.
-
-## 🛠️ Build from source
+You can also install it from the desktop app via **Settings → General → Command line**. Both share `~/.reina/` for configuration, models, sessions, and plugins.
 
 ```bash
-git clone https://github.com/Reina-Agent/Reina.git
-cd reina
-npm install
-npm run build:desktop   # builds main process + agent-host + renderer
-npm run desktop         # launches the desktop app
+reina                     # interactive terminal UI
+reina -p "explain this"   # one-shot headless mode (supports --mode json|result|rpc)
+reina acp                 # Agent Client Protocol server over stdio (e.g. Zed)
+reina plugin catalog      # browse and install plugins
+reina daemon start        # run the background local daemon
+reina update              # self-update the standalone binary
 ```
 
-> [!TIP]
-> Requires Node.js >= 24. Architecture at a glance below.
+Run `reina --help` or `reina plugin help` for all flags, worker options, and eval/RL tracing switches.
 
-> [!NOTE]
-> The chat UI honors your OS **reduce-motion** setting. Transitions like the expandable tool-call cards are intentionally disabled when "reduce motion" is on — turn it off in your system settings (Windows: Settings → Accessibility → Visual effects → Animation effects) to see them.
+## Learn the Internals
+
+Curious how a coding agent like this works under the hood? Reina's core mechanisms — the agent loop, context compaction, prompt-cache engineering, sub-agent watchdogs, permission gates, and the provider compatibility layer — are taught in **[learn-agent](https://github.com/7-e1even/learn-agent)**: 15 runnable, zero-dependency lessons, each ported and simplified from Reina's real implementation.
 
 <details>
 <summary>Architecture at a glance</summary>
 
 ```text
-renderer (React + Tailwind v4: chat / workspace / settings windows)
-  → preload bridge
-  → Electron main IPC
-  → agent-host (Node child process, JSON-line stdio)
-  → AgentEngine
-  → model providers and local tools
+Desktop UI (React + Tailwind v4: chat / workspace / settings)
+  └─ preload bridge → Electron main IPC (JSON-line stdio)
+CLI (`reina` TUI / -p / RPC / ACP / Daemon)
+  └─ in-process ReinaClient / private Unix socket
+        │
+        ▼
+  AgentHost → AgentEngine → Model Providers & Local Tools / MCP / Plugins
 ```
 
-Runs entirely on your machine, as the desktop app or the `reina` command: no product HTTP server.
+Everything runs locally on your machine — no product HTTP server, no cloud backend.
 
 </details>
 
-## 🤝 Contributing
+## Feedback & Issues
 
-Issues and PRs welcome! Newcomers can start with [`good first issue`](https://github.com/Reina-Agent/Reina/labels/good%20first%20issue) tickets.
+This repository distributes Reina releases (desktop installers and standalone CLI binaries). Bug reports, feature requests, and feedback are welcome in [Issues](https://github.com/Reina-Agent/Reina/issues).
 
-## 🔒 Security
+## Security
 
 Found a security issue? Please report it privately via [GitHub Security Advisories](https://github.com/Reina-Agent/Reina/security/advisories/new) — **don't** open a public issue.
 
-## 📄 License
+## License
 
 Reina is licensed under [AGPL-3.0](./LICENSE).
 

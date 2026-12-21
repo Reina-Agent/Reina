@@ -4,107 +4,98 @@
 
 # Reina
 
-### 桌面 AI 智能体 —— 多智能体协作、MCP 与 Skills、自带模型
+### 本地桌面与命令行 AI 智能体 —— 多智能体并行协作、插件与 MCP / Skills、自带模型
 
 [English](./README.md) · **中文**
 
 [![Release](https://img.shields.io/github/v/release/Reina-Agent/Reina?color=blue)](https://github.com/Reina-Agent/Reina/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Reina-Agent/Reina/total?color=brightgreen)](https://github.com/Reina-Agent/Reina/releases)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#-下载与运行)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20CLI-lightgrey.svg)](#下载与安装)
 ![GitHub stars](https://img.shields.io/github/stars/Reina-Agent/Reina?style=social)
 
-[下载](#-下载与运行) · [核心能力](#-核心能力) · [看懂它怎么写的](#-看懂它怎么写的) · [从源码构建](#-从源码构建)
+[官网](https://reina-agent.github.io/) · [核心能力](#核心能力) · [下载安装](#下载与安装) · [命令行](#命令行) · [源码课](#看懂它怎么写的) · [反馈与建议](#反馈与建议)
 
 </div>
 
 ---
 
-<div align="center">
-  <img src="img/demo.gif" alt="Reina 读取本地项目并回答" width="90%" />
-</div>
+**Reina** 是一个完全运行在本机的桌面与命令行 AI 智能体。它围绕本地工作区保持持久化对话，遇到可拆分任务时能拉起多个并行子智能体协作，也支持带预算与验收的长程自主执行。自带模型与 API Key（仅存在本机 `~/.reina/`），不经由厂商后台，没有产品级 HTTP 服务。
 
----
+## 核心能力
 
-**Reina 是一个开源的桌面 AI 智能体。** 它围绕你的本地工作区持续对话——理解项目、整理信息、推进多步骤任务；一双手不够用时，还能把工作拆给一组协同的子智能体。整个产品就是一个普通桌面应用：模型和 API Key 由你自己配置，不经过任何厂商后台。
+- **工作区级会话与侧边对话（`/btw`）** —— 围绕本地项目组织持久化会话，内置 SQLite 索引与跨会话检索，长对话经上下文压缩也不会遗忘最初目标。随时打开 **Side Chat** 作为只读伴随分支，实时感知主对话进展——查资料、看代码、问细节，或直接向运行中的主对话转达指令，不打断当前执行。
+- **多智能体并行团队与天才模式** —— 开启**团队模式（`/team`）**后，可并发派发多个 worker 子智能体协作，支持 git worktree 隔离、共享项目笔记、机器可验的 `doneWhen` 验收条件，以及运行中实时纠偏与热切模型，在 Agent Team 面板与顶栏小队视图中一目了然。开启**天才模式（`/genius`）**用于深度研究、多假说排查与复杂架构取舍。
+- **自主目标、定时自动化与后台守护进程** —— 使用 `/goal` 设定 token、轮次与时长预算，由宿主管理多轮续跑与完成校验。支持在桌面端配置定时 **Automations**，或通过 `reina daemon` 在本地私有 Unix Socket 上提供 7×24 无头运行能力。
+- **插件、MCP、Skills 与 Hooks** —— 统一插件机制同时支持原生 `.reina-plugin/` 包及 Claude Code、Codex 插件格式，内置 [`Reina-Agent/plugins`](https://github.com/Reina-Agent/plugins) 目录、Claude Marketplace 以及自定义 GitHub / 本地目录来源。统一管理 stdio / 远程 MCP 服务器、Skills 与跨平台生命周期钩子，所有会执行命令的内容在安装与变更前均需逐条预览确认。
+- **自带模型与密钥** —— 支持 OpenAI（`openai-responses` / `openai-chat`）、Anthropic（`anthropic-messages`）及任意 OpenAI 兼容端点（DeepSeek、Kimi、本地 vLLM 等），可按会话或按 worker 切换模型与推理强度。API Key 仅保存在本机 `~/.reina/`，绝不进入渲染层。
+- **可控、透明的桌面工作区** —— 提供 `plan` / `default` / `accept-edits` / `bypass` 权限模式、交互式审批提示、项目信任门控与明确的暂停/继续控制。多窗口分区承载聊天、设置与工作区面板，集成 Git diff、文件树、内置终端（支持 Kitty / iTerm2 / Sixel 内联图片）、项目笔记与上下文检视器。
+- **桌面端、命令行与编辑器共用一套引擎** —— 桌面应用与独立 `reina` 命令行共用 `~/.reina/` 里的配置、模型、会话与插件；覆盖交互式 TUI、适合脚本与自动化的 `-p` / JSON / RPC 模式、面向 Zed 等编辑器的 `reina acp`，以及面向基准评测与 RL 轨迹采集的 `--stateless` / `--trace-llm` 模式。
+
+## 下载与安装
+
+### 桌面应用
+
+前往 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载 macOS 安装包：
+
+- **macOS（Apple 芯片）** —— 提供 DMG 与 ZIP，支持应用内增量自动更新。
+
+安装或解压后启动。首次使用：选择本地工作区 → 在**设置**中填入你的模型与 API Key → 输入任务即可开始。
 
 > [!NOTE]
-> Reina 自带模型接入层：你在设置里配置自己的模型与 API Key（存在本地 `~/.reina/`），由你决定接哪家。没有产品级 HTTP 服务，没有云端后台。
-
-## ✨ 核心能力
-
-- 🧠 **工作区级会话** —— 围绕本地项目、文件和任务组织持续对话。长会话经过上下文压缩也不忘最初目标，全部会话持久化，中途暂停可无缝继续。
-- 🤝 **多智能体团队模式** —— 由协调者（coordinator）智能体把目标拆成子任务 DAG，通过阶段关卡（phase gate）调度 worker 智能体，所有分支收口才算完成——不会协调卡死，也不会提前收尾。
-- 🧩 **MCP 与 Skills，自带市场** —— 通过内置市场接入 MCP 服务器、安装技能；智能体甚至能在任务中途自己搜索并安装新技能。
-- 🔑 **自带模型与密钥** —— 任意 Provider 自由配置、按会话切换。API Key 存在 `~/.reina/`，绝不进入界面层，完全由你掌控。
-- 🛡️ **可控与透明** —— 有副作用的操作走权限确认，全过程可见、可暂停、可继续。
-- 🖥️ **多窗口桌面体验** —— 聊天 / 工作区 / 设置界面清晰分区，贴着本地工作流，而不是停在一个浏览器标签里。自动更新保持最新版本。
-
-## 📚 看懂它怎么写的
-
-想知道这样一个 coding agent 内部到底怎么实现？Reina 的核心机制——agent 循环、上下文压缩、缓存命中工程、子代理看门狗、权限审批、Provider 兼容层——都在 **[learn-agent](https://github.com/7-e1even/learn-agent)** 里被拆成 15 篇可跑的零依赖课程，每一篇都从本仓库的真实实现简化移植而来。读完课程，再回到这里找对应的真实实现。
-
-## 📦 下载与运行
-
-在 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载 macOS 版：
-
-- **macOS**（Apple 芯片）—— DMG 或 ZIP。
-
-Windows 版已停止发布，最后一版是 0.0.35。
-
-下载后按系统提示安装或解压运行。首次使用：选择一个工作区 → 在设置里填入你的模型与 API Key → 直接输入目标或任务说明。
+> Windows 桌面版与命令行已于 `v0.0.35` 后停止发布。
 
 ### 命令行
 
-`reina` 命令（终端界面、给脚本用的 `reina -p`、给编辑器用的 `reina acp`）和桌面版分开安装、分开更新：一个文件，不用装别的，支持 macOS 和 Linux：
+独立版 `reina` 命令与桌面应用分开安装、分开更新——单个自包含可执行文件，支持 **macOS** 与 **Linux**，无需预先安装 Node.js 或桌面版：
 
 ```bash
 curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh
 ```
 
-桌面版的 设置 → 通用 → 命令行 运行的也是这个安装脚本。用 `reina update` 更新。它和桌面版共用 `~/.reina` 里的设置和模型。
-
-## 🛠️ 从源码构建
+也可在桌面版的 **设置 → 通用 → 命令行** 中一键安装。命令行与桌面端共用 `~/.reina/` 里的设置、模型、会话与插件。
 
 ```bash
-git clone https://github.com/Reina-Agent/Reina.git
-cd reina
-npm install
-npm run build:desktop   # 构建主进程 + agent-host + 渲染层
-npm run desktop         # 启动桌面应用
+reina                     # 进入终端交互界面
+reina -p "解释这个项目"    # 一次性无头模式（支持 --mode json|result|rpc）
+reina acp                 # 通过 stdio 提供 ACP 协议（供 Zed 等编辑器调用）
+reina plugin catalog      # 浏览并安装插件
+reina daemon start        # 启动本地后台守护进程
+reina update              # 自更新独立版命令行
 ```
 
-> [!TIP]
-> 要求 Node.js >= 24。架构速览见下方折叠块。
+完整参数、worker 选项及评测/轨迹采集开关可运行 `reina --help` 或 `reina plugin help` 查看。
 
-> [!NOTE]
-> 聊天界面会尊重系统的**"减少动态效果"**设置。当系统开启"减少动态"时，工具调用卡片展开等过渡动画会被有意关闭——想看到动画请在系统设置里关掉该选项（Windows：设置 → 辅助功能 → 视觉效果 → 动画效果）。
+## 看懂它怎么写的
+
+想知道这样一个 coding agent 内部到底如何实现？Reina 的核心机制——agent 循环、上下文压缩、提示词缓存工程、子代理看门狗、权限审批与 Provider 兼容层——都在 **[learn-agent](https://github.com/7-e1even/learn-agent)** 中拆解为 15 篇可运行的零依赖课程，每篇均从 Reina 的真实实现简化移植而来。
 
 <details>
 <summary>架构一览</summary>
 
 ```text
-渲染层 (React + Tailwind v4：聊天 / 工作区 / 设置窗口)
-  → 预加载桥 (preload)
-  → 主进程 IPC (Electron main)
-  → agent-host (Node 子进程，JSON-line stdio)
-  → AgentEngine
-  → 各模型 Provider 与本地工具
+桌面端 (React + Tailwind v4：聊天 / 工作区 / 设置窗口)
+  └─ 预加载桥 (preload) → 主进程 IPC (JSON-line stdio)
+命令行 (`reina` TUI / -p / RPC / ACP / Daemon)
+  └─ 进程内 ReinaClient / 本地私有 Unix Socket
+        │
+        ▼
+  AgentHost → AgentEngine → 模型 Provider 与本地工具 / MCP / 插件
 ```
 
-完整跑在本机，桌面应用或 `reina` 命令：无产品级 HTTP 服务。
+完整运行在本机，无产品级 HTTP 服务，无云端后台。
 
 </details>
 
-## 🤝 参与贡献
+## 反馈与建议
 
-欢迎 Issue 与 PR！新手可以从带 [`good first issue`](https://github.com/Reina-Agent/Reina/labels/good%20first%20issue) 标签的任务开始。
+本仓库用于发布 Reina 桌面安装包与命令行二进制文件。欢迎在 [Issues](https://github.com/Reina-Agent/Reina/issues) 中提交 Bug 反馈与功能建议。
 
-## 🔒 安全
+## 安全
 
 发现安全问题请通过 [GitHub Security Advisories](https://github.com/Reina-Agent/Reina/security/advisories/new) 私下反馈，**不要**直接开公开 Issue。
 
-## 📄 许可证
+## 许可证
 
 本项目采用 [AGPL-3.0](./LICENSE)。
 
