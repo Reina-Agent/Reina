@@ -38,12 +38,18 @@
 
 前往 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载 macOS 安装包：
 
-- **macOS（Apple 芯片）** —— 提供 DMG 与 ZIP，支持应用内增量自动更新。
+- **macOS（Apple 芯片，macOS 13+）** —— 提供 DMG 与 ZIP，支持应用内增量自动更新。
 
-安装或解压后启动。首次使用：选择本地工作区 → 在**设置**中填入你的模型与 API Key → 输入任务即可开始。
+将 `Reina.app` 拖入「应用程序」后启动。由于安装包目前仅做 ad-hoc 签名、未经 Apple 公证，首次打开如提示「已损坏，无法打开」「无法验证开发者」或错误 `-47`，在终端执行一次以下命令清除隔离属性即可：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Reina.app
+```
+
+首次使用：选择本地工作区 → 在**设置**中填入你的模型与 API Key → 输入任务即可开始。
 
 > [!NOTE]
-> Windows 桌面版与命令行已于 `v0.0.35` 后停止发布。
+> 桌面端预编译包仅支持 Apple Silicon（`arm64`）；Windows 桌面版与命令行已于 `v0.0.35` 后停止发布。
 
 ### 命令行
 

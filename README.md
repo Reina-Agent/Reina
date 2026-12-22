@@ -38,12 +38,18 @@
 
 Download the macOS build from [Releases](https://github.com/Reina-Agent/Reina/releases):
 
-- **macOS (Apple Silicon)** — DMG or ZIP, with incremental in-app auto-updates.
+- **macOS (Apple Silicon, macOS 13+)** — DMG or ZIP, with incremental in-app auto-updates.
 
-Install or unzip and launch. First time: pick a local workspace → add your model and API key in **Settings** → start a task.
+Drag `Reina.app` into `/Applications` and launch. Because releases are currently ad-hoc signed and not notarized with Apple, macOS Gatekeeper may block the first launch ("Reina is damaged and can't be opened", "cannot be verified", or error `-47`). Clear the quarantine attribute once in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Reina.app
+```
+
+First time: pick a local workspace → add your model and API key in **Settings** → start a task.
 
 > [!NOTE]
-> Windows desktop and CLI releases were discontinued after `v0.0.35`.
+> Prebuilt macOS desktop releases target Apple Silicon (`arm64`) only; Windows desktop and CLI releases were discontinued after `v0.0.35`.
 
 ### Command line
 
