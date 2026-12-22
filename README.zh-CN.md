@@ -38,7 +38,7 @@
 
 前往 [Releases](https://github.com/Reina-Agent/Reina/releases) 下载 macOS 安装包：
 
-- **macOS（Apple 芯片，macOS 13+）** —— 提供 DMG 与 ZIP，支持应用内增量自动更新。
+- **macOS（Apple 芯片，macOS 13+）** —— 提供 DMG 安装包，支持应用内增量自动更新。
 
 将 `Reina.app` 拖入「应用程序」后启动。由于安装包目前仅做 ad-hoc 签名、未经 Apple 公证，首次打开如提示「已损坏，无法打开」「无法验证开发者」或错误 `-47`，在终端执行一次以下命令清除隔离属性即可：
 

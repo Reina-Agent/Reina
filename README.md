@@ -38,7 +38,7 @@
 
 Download the macOS build from [Releases](https://github.com/Reina-Agent/Reina/releases):
 
-- **macOS (Apple Silicon, macOS 13+)** — DMG or ZIP, with incremental in-app auto-updates.
+- **macOS (Apple Silicon, macOS 13+)** — DMG installer, with incremental in-app auto-updates.
 
 Drag `Reina.app` into `/Applications` and launch. Because releases are currently ad-hoc signed and not notarized with Apple, macOS Gatekeeper may block the first launch ("Reina is damaged and can't be opened", "cannot be verified", or error `-47`). Clear the quarantine attribute once in Terminal:
 
